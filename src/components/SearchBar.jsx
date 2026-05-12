@@ -3,7 +3,7 @@ function SearchBar({ searchText, setSearchText }) {
     <div className="bg-white p-4 rounded-xl shadow-md">
       <input
         type="text"
-        placeholder="Search users..."
+        placeholder="Search employees..."
         value={searchText}
         onChange={(e) => setSearchText(e.target.value)}
         className="w-full border border-gray-300 rounded-lg p-3 outline-none"

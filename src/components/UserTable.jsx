@@ -17,11 +17,18 @@ function UserTable({ rowData, exportTrigger }) {
         field: "id",
         sortable: true,
         filter: true,
-        width: 100,
+        width: 80,
       },
       {
-        headerName: "Name",
-        field: "name",
+        headerName: "First Name",
+        field: "firstName",
+        sortable: true,
+        filter: true,
+        flex: 1,
+      },
+      {
+        headerName: "Last Name",
+        field: "lastName",
         sortable: true,
         filter: true,
         flex: 1,
@@ -31,30 +38,42 @@ function UserTable({ rowData, exportTrigger }) {
         field: "email",
         sortable: true,
         filter: true,
+        flex: 1.5,
+      },
+      {
+        headerName: "Department",
+        field: "department",
+        sortable: true,
+        filter: true,
         flex: 1,
       },
       {
-        headerName: "Role",
-        field: "role",
+        headerName: "Position",
+        field: "position",
         sortable: true,
         filter: true,
+        flex: 1.5,
       },
       {
-        headerName: "Country",
-        field: "country",
+        headerName: "Location",
+        field: "location",
         sortable: true,
         filter: true,
+        flex: 1,
+      },
+      {
+        headerName: "Salary",
+        field: "salary",
+        sortable: true,
+        filter: true,
+        flex: 1,
       },
       {
         headerName: "Status",
-        field: "status",
+        field: "isActive",
         cellRenderer: (params) => {
-          const color =
-            params.value === "Active"
-              ? "green"
-              : params.value === "Inactive"
-                ? "red"
-                : "orange";
+          const color = params.value ? "green" : "red";
+          const status = params.value ? "Active" : "Inactive";
 
           return (
             <span
@@ -66,7 +85,7 @@ function UserTable({ rowData, exportTrigger }) {
                 fontSize: "12px",
               }}
             >
-              {params.value}
+              {status}
             </span>
           );
         },
